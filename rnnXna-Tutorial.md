@@ -1,6 +1,24 @@
 # Introduction
+Recurrent neural network (RNN) models have shown promising results in machine translation, speech recognition and computational biology. Here, we propose the use of RNN models for a wide class of regression and classification problems involving DNA and RNA sequences.
 
-# Installation
+rnnXna provides a simple command interface to train RNN models from input sequences. The tool has a training mode, and a prediction mode that uses previously trained models. To train a new model the tool accepts an input file in csv/tsv format where a short sequence is listed with the corresponding class (for classification models) or an associated score or property value e.g. melting temperatures (for regression models). The tool exposes some control parameters to configure the model such as number of layers, option to add drop out layers to minimize overfitting, number of iterations in the training, etc. For prediction, the tool accepts a simple text/csv file containing input sequences for prediction or a fasta file with a long input sequence, that will be divided into k-mers to perform the prediction step.
+
+```bash
+# Command 1 : training model 
+> rnnXna train -i traing_data.csv -o rnn_model 
+
+# Command 2 : perform prediction on new data
+# new data can be csv file or fasta file 
+> rnnXna predict --model rnn.model --fasta input_sequences.fasta 
+
+# Command 3 : perform cross- validation  
+> rnnXna train -i traing_data.csv --cv 5 --lstm-layers 2
+```
+
+## Network overview
+The recurrent neural network structure is constructed with N(default=2) Long Short-Term Memory (LSTM) (Hochreiter and Schmidhuber 1997) layers and one fully connected neural network layer (Dense layer). LSTM is used as it overcomes the problem of long-term dependency in normal RNN and resolves vanishing/exploding gradients. Sequences fragments used for input in the network are represented by a binary vector in which each nucleotide character is represented by 4-binary one-hot encoding vector (Rodríguez et al. 2018), and final input vector size for a k-mer sequence fragment is n = 4*k. The input vectors are fed to the first hidden LSTM layer which consists of 4*n LTMS cells. The output of the first LSTM layer is then propagated to the second LSTM layer with half the size of the first one, then to a dense layer. For classification models a sigmoid activation function is used in the final dense layer. However, for regression models a linear activation function is used in the final dense layer. Training the RNN classifier is performed using Adam optimizer (Kingma and Ba 2015) with a binary cross entropy as the loss function. However, regression model training is performed using root mean square prop optimizer (RMSprop) (Tieleman and Hinton 2012) with mean squared error (MSE) as the loss function. For comparison performance an ANN was constructed for the classification model by replacing LSTM layers in RNN model with dense layers with 4*n and 2*n units in the first and second layers, respectively. The configuration of number of LSTM layer and number of cells can be adjust from the cmd-line interface.
+
+# rnnXna Installation
 Installation of the rnnXna can be achieved by using Anaconda or miniconda environment manager. The user is only required to have Anaconda installed (see the manual for [Anaconda or Miniconda](https://conda.io/docs/user-guide/install/linux.html) installation steps), which will efficiently manage all dependencies required for tool. rnnXna requires python 3.6 or later versions, hence we highly recommend our users to run it in a separate environment with python 3.6 or later to avoid potential conflicts with previous python versions.
 
 Once conda is set up, the user can install rnnXna simply by:

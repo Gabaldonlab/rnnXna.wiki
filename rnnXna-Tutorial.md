@@ -58,10 +58,55 @@ conda install  tensorflow-gpu
 ```
 which will replace the installed tensorflow with a gpu version.
 You might need to make sure that your gpu is supported and the required driver and software are installed. Please refer to [Troubleshooting page](https://github.com/Gabaldonlab/rnnXna/wiki/Troubleshooting) if you have problem using GPU as hardware accelerator.
-## Examples
+# Examples
+The required input format is tsv(tab delimiter file) with two columns (DNA/RNA sequence and corresponding (Class/Value)) similar to the followng example
+```csv
+ACGTACGTACGT DS
+ACGTACGTACGT DS
+ACGTACGTACGT DS
+ACGTACGTACGT DS
+```
+## Basic usage of the tool
+
+### Training new model
+To train a model on the sample input descriped above, simply run :
+```bash
+rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel 
+```
+### Cross validation to asses model performance
+```bash
+rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel --cv-k 5
+```
+
+### New prediction
+```bash
+rnnXna predict -m path/to/rnn.model -o path/to/outputFolder --prefix newPred --csv path/to/inputFile.csv
+```
+
+## Using GPU/TPU
+If you installed the GPU version and need to specify the `--gpu` argument as the following command : 
+```bash
+rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel --cv-k 5 --gpu
+```
+In addition you can install rnnXna in Google Colab and used it within the notebook, only supply the `--tpu` argument instead. The following section describe how to use rnnXna within Colab.
 
 # Run rnnXna on Google Colab/TPU
 
+
+Please note you need to perform the following steps each time you connect to a new runtime in Colab.
+Clone rnnXna repository in side a notebook's cell, Note that commands begin with `!` exclamation mark to indicate run bash command. 
+```cell
+!git clone https://github.com/Gabaldonlab/rnnXna.git
+```
+
+Setup up the tool, you do need to install other dependency as they already installed in the current runtime. Note:  that `rnnXna/src/setup.py` is the default path once you clone the repo. If you have different path supply yours.
+```
+!python rnnXna/src/setup.py ....
+```
+
+```cell
+!rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel --cv-k 5 --tpu
+```
 
 # References
 * <a name="HochreiterSchmidhuber1997">Hochreiter, S., and J. Schmidhuber. 1997. "Long short-term memory."  Neural Comput. 9 (8):1735-1780. doi:10.1162/neco.1997.9.8.1735</a>

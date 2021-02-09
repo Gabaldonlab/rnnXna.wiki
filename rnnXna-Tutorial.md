@@ -59,13 +59,50 @@ conda install  tensorflow-gpu
 which will replace the installed tensorflow with a gpu version.
 You might need to make sure that your gpu is supported and the required driver and software are installed. Please refer to [Troubleshooting page](https://github.com/Gabaldonlab/rnnXna/wiki/Troubleshooting) if you have problem using GPU as hardware accelerator.
 # Examples
-The required input format is tsv(tab delimiter file) with two columns (DNA/RNA sequence and corresponding (Class/Value)) similar to the followng example
+The required input format is tsv(tab delimiter file) with two columns (DNA/RNA sequence and corresponding (Class/Value)) similar to the following example. The first column contains the sequences' fragments and the second column contains the corresponding class (DS for double-stranded and SS for single-stranded)
 ```csv
-ACGTACGTACGT DS
-ACGTACGTACGT DS
-ACGTACGTACGT DS
-ACGTACGTACGT DS
+ACCAGGUUGAUUCUGCCUG	SS
+CCAGGUUGAUUCUGCCUGG	DS
+CAGGUUGAUUCUGCCUGGC	DS
+AGGUUGAUUCUGCCUGGCG	DS
+GGUUGAUUCUGCCUGGCGU	SS
+GUUGAUUCUGCCUGGCGUG	DS
+UUGAUUCUGCCUGGCGUGG	DS
+UGAUUCUGCCUGGCGUGGA	DS
+GAUUCUGCCUGGCGUGGAU	DS
+AUUCUGCCUGGCGUGGAUG	DS
+UUCUGCCUGGCGUGGAUGC	SS
+UCUGCCUGGCGUGGAUGCU	DS
+CUGCCUGGCGUGGAUGCUA	DS
+UGCCUGGCGUGGAUGCUAG	DS
+GCCUGGCGUGGAUGCUAGU	DS
+CCUGGCGUGGAUGCUAGUC	DS
+CUGGCGUGGAUGCUAGUCU	DS
+UGGCGUGGAUGCUAGUCUC	DS
+GGCGUGGAUGCUAGUCUCA	DS
+GCGUGGAUGCUAGUCUCAU	DS
+CGUGGAUGCUAGUCUCAUA	DS
+GUGGAUGCUAGUCUCAUAG	SS
+UGGAUGCUAGUCUCAUAGG	DS
+GGAUGCUAGUCUCAUAGGU	DS
+GAUGCUAGUCUCAUAGGUU	DS
+AUGCUAGUCUCAUAGGUUA	DS
+UGCUAGUCUCAUAGGUUAA	DS
 ```
+
+In Case of regressions' models, the input will be similar, however the second column will contains a continues variable. As example the following samlpes:
+```
+CCUAACCCUAACCCUAACCCUAACCCUAACCC	70.097904
+UAACCCUAACCCUAACCCUAACCCUAACCCUA	68.082334
+CUAACCCUAACCCUAACCCUAACCCCUAACCC	70.097904
+UAACCCUAAACCCUAAACCCUAACCCUAACCC	68.983985
+ACCCCAACCCCAACCCCAACCCUAACCCCUAA	79.598217
+CCCUAACCCUAACCCUACCCUAACCCUAACCC	71.38854
+UAACCCUAACCCUAACCCUAACCCCUAACCCC	71.561924
+CCCUCGCGGUACCCUCAGCCGGCCCGCCCGCC	91.897752
+CGGGUCUGACCUGAGGAGAACUGUGCUCCGCC	81.589761
+UUCAGAGUACCACCGAAAUCUGUGCAGAGGAC	73.472675
+``` 
 ## Basic usage of the tool
 
 ### Training new model

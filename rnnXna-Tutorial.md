@@ -28,14 +28,14 @@ Installation of the rnnXna can be achieved by using Anaconda or miniconda enviro
 Once conda is set up, the user can install rnnXna simply by:
 
 ```shell
-## create environment for python 3.8 as example 
-conda create -n py38 python=3.8
+## create environment for python 3.7 as example 
+conda create -n py37 python=3.7
  
 ## activate the new environment 
-source activate py38
+source activate py37
 
 ## install rnnXna
-conda install -c gabaldonlab rnnXna
+conda install -c gabaldonlab rnnxna
 ```
 
 Creating new environment is optional if you already have a running environment that can be used.
@@ -90,7 +90,7 @@ AUGCUAGUCUCAUAGGUUA	DS
 UGCUAGUCUCAUAGGUUAA	DS
 ```
 
-In Case of regressions' models, the input will be similar, however the second column will contains a continues variable. As example the following samlpes:
+In Case of regressions' models, the input will be similar, however the second column will contains a continues variable. As an example the following samples:
 ```
 CCUAACCCUAACCCUAACCCUAACCCUAACCC	70.097904
 UAACCCUAACCCUAACCCUAACCCUAACCCUA	68.082334
@@ -106,14 +106,23 @@ UUCAGAGUACCACCGAAAUCUGUGCAGAGGAC	73.472675
 ## Basic usage of the tool
 
 ### Training new model
-To train a model on the sample input descriped above, simply run :
+To train a model on the sample input descried above, simply run :
 ```bash
 rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel 
 ```
+The output folder will contain :  
+* `myModel.model` which is the result model after training, which can be used later for prediction.  
+*  plot of the training loss function and accuracy over the course of training (epochs). 
 ### Cross validation to asses model performance
+You can use the tool to perform cross validation before continue with building the final model. In this mode, rnnXna will split the input data set into training and test datasets (according to `--cv-k` parameter). Which will use the test dataset for validation.
 ```bash
 rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel --cv-k 5
+
 ```
+the output folder will contain:
+* different `myModel_fold_K.model` for each split of the data, which the model fitted on the training dataset.
+* plot of the training loss function and accuracy as before but for each fold.
+* performance plot of (ROC, AUC, or MSE, etc ) for each model over the test dataset.
 
 ### New prediction
 ```bash

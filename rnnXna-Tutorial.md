@@ -136,9 +136,9 @@ rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel --c
 ```
 In addition you can install rnnXna in Google Colab and used it within the notebook, only supply the `--tpu` argument instead. The following section describe how to use rnnXna within Colab.
 
-# Run rnnXna on Google Colab/TPU
+# Run rnnXna on Google Colab (GPU or TPU)
 
-
+First select a hardware accelerator from Edit -> Notebook settings, and select a GPU or TPU accelerator based on availability.
 Please note you need to perform the following steps each time you connect to a new runtime in Colab.
 Clone rnnXna repository in side a notebook's cell, Note that commands begin with `!` exclamation mark to indicate run bash command. 
 ```cell
@@ -147,12 +147,14 @@ Clone rnnXna repository in side a notebook's cell, Note that commands begin with
 
 Setup up the tool, you do need to install other dependency as they already installed in the current runtime. Note:  that `rnnXna/src/setup.py` is the default path once you clone the repo. If you have different path supply yours.
 ```
-!python rnnXna/src/setup.py ....
-```
+## install rnnXna into the current runtime
+!pip install -e rnnXna/src/```
 
 ```cell
 !rnnXna train -i path/to/dataset.csv -o path/to/outputFolder --prefix myModel --cv-k 5 --tpu
 ```
+
+Here is an example of colab notebook [rnnXna Notebook](https://colab.research.google.com/drive/1xJ9BLKIVjmCgOvLUmcyvTHnp3Aj1M74V?usp=sharing)
 
 # References
 * <a name="HochreiterSchmidhuber1997">Hochreiter, S., and J. Schmidhuber. 1997. "Long short-term memory."  Neural Comput. 9 (8):1735-1780. doi:10.1162/neco.1997.9.8.1735</a>
